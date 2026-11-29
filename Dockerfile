@@ -16,7 +16,7 @@ RUN CGO_ENABLED=0 go build -ldflags "-s -w \
     -tags "with_quic with_utls with_wireguard with_clash_api" \
     -o xboard-node ./cmd/xboard-node
 
-# Runtime stage — sing-box & xray-core are embedded as Go libraries
+# Runtime stage
 FROM alpine:3.20
 
 RUN apk add --no-cache ca-certificates tzdata
@@ -27,24 +27,7 @@ RUN mkdir -p /etc/xboard-node
 
 WORKDIR /etc/xboard-node
 
-# Config can be provided via file mount OR environment variables.
-# Env var mode (no config file needed):
-#   docker run -d --network=host \
-#     -e apiHost=https://panel.example.com \
-#     -e apiKey=YOUR_TOKEN \
-#     -e nodeID=1 \
-#     ghcr.io/cedar2025/xboard-node:latest
-#
-# Supported env vars:
-#   apiHost  / API_HOST    → panel URL
-#   apiKey   / API_KEY     → server token
-#   nodeID   / NODE_ID     → node ID
-#   nodeType / NODE_TYPE   → node type (optional)
-#   kernel   / KERNEL_TYPE → singbox (default) or xray
-#   domain   / DOMAIN      → TLS domain (enables auto_tls)
-#   certFile / CERT_FILE   → TLS cert path
-#   keyFile  / KEY_FILE    → TLS key path
-#   logLevel / LOG_LEVEL   → log level
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
 
-ENTRYPOINT ["xboard-node"]
-CMD ["-c", "/etc/xboard-node/config.yml"]
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

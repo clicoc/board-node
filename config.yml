@@ -1,0 +1,43 @@
+kernel:
+  type: "singbox"
+  config_dir: "/etc/xboard-node"
+
+log:
+  level: "info"
+
+nodes:
+  - panel:
+      url: "${PANEL_URL}"
+      token: "${PANEL_TOKEN}"
+      node_id: ${NODE1_ID}
+    cert:
+      cert_mode: "${CERT_MODE}"
+      domain: "${NODE1_DOMAIN}"
+      email: "${CERT_EMAIL}"
+      dns_provider: "${DNS_PROVIDER}"
+      dns_env:
+        CF_API_TOKEN: "${CF_API_TOKEN}"
+
+  - panel:
+      url: "${PANEL_URL}"
+      token: "${PANEL_TOKEN}"
+      node_id: ${NODE2_ID}
+    cert:
+      cert_mode: "${CERT_MODE}"
+      domain: "${NODE2_DOMAIN}"
+      email: "${CERT_EMAIL}"
+      dns_provider: "${DNS_PROVIDER}"
+      dns_env:
+        CF_API_TOKEN: "${CF_API_TOKEN}"
+
+  - panel:
+      url: "${PANEL_URL}"
+      token: "${PANEL_TOKEN}"
+      node_id: ${NODE3_ID}
+    cert:
+      cert_mode: "${CERT_MODE}"
+      domain: "${NODE3_DOMAIN}"
+      email: "${CERT_EMAIL}"
+      dns_provider: "${DNS_PROVIDER}"
+      dns_env:
+        CF_API_TOKEN: "${CF_API_TOKEN}"
