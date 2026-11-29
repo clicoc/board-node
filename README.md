@@ -1,4 +1,5 @@
-# xboard-node
+# xboard-node  
+bawodu/xboard-node
 
 Node backend for [Xboard](https://github.com/cedar2025/Xboard). Supports `sing-box` / `xray-core` dual kernels.
 
